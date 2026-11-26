@@ -243,8 +243,13 @@ export const supabaseDb = {
     if (updates.subtitle !== undefined) updateData.subtitle = updates.subtitle;
     if (updates.description !== undefined) updateData.description = updates.description;
     if (updates.category !== undefined) updateData.category = updates.category;
-    if (updates.price !== undefined) updateData.price = updates.price;
-    if (updates.compareAtPrice !== undefined) updateData.compare_at_price = updates.compareAtPrice;
+    if (updates.price !== undefined) updateData.price = Number(updates.price);
+    if (updates.compareAtPrice !== undefined) {
+      updateData.compare_at_price =
+        updates.compareAtPrice !== null && updates.compareAtPrice !== ("" as any)
+          ? Number(updates.compareAtPrice)
+          : null;
+    }
     if (updates.format !== undefined) updateData.format = updates.format;
     if (updates.pageCount !== undefined) updateData.page_count = updates.pageCount;
     if (updates.fileSize !== undefined) updateData.file_size = updates.fileSize;
@@ -280,7 +285,11 @@ export const supabaseDb = {
     }
 
     if (data && data.length > 0) {
-      return mapProduct(data[0]);
+      const mapped = mapProduct(data[0]);
+      try {
+        db.updateProduct(id, mapped);
+      } catch {}
+      return mapped;
     }
 
     // If product was not in Supabase, upsert it from local DB so changes are permanently stored in Supabase

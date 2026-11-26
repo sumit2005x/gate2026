@@ -44,6 +44,20 @@ export async function PUT(
     const { id } = await params;
     const body = await req.json();
 
+    // Sanitize and normalize price & compareAtPrice numbers
+    if (body.price !== undefined) {
+      const num = Number(body.price);
+      body.price = isNaN(num) ? 0 : Math.max(0, num);
+    }
+    if (body.compareAtPrice !== undefined) {
+      if (body.compareAtPrice === "" || body.compareAtPrice === null || body.compareAtPrice === 0) {
+        body.compareAtPrice = null;
+      } else {
+        const num = Number(body.compareAtPrice);
+        body.compareAtPrice = isNaN(num) ? null : Math.max(0, num);
+      }
+    }
+
     let updated = null;
     if (isSupabaseConfigured()) {
       try {
@@ -76,6 +90,7 @@ export async function PUT(
       if (updated.slug) {
         revalidatePath(`/p/${updated.slug}`);
       }
+      revalidatePath(`/p/${id}`);
     } catch (revErr) {
       console.warn("Revalidation error:", revErr);
     }

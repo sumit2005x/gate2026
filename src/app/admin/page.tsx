@@ -109,8 +109,8 @@ export default function AdminDashboard() {
     slug: "",
     subtitle: "",
     description: "",
-    price: 79,
-    compareAtPrice: 99 as number | null,
+    price: "79" as string | number,
+    compareAtPrice: "99" as string | number | null,
     category: "GATE Preparation",
     creatorName: "Gatewala",
     creatorHandle: "gatewala",
@@ -132,6 +132,11 @@ export default function AdminDashboard() {
   const [editSuccessMessage, setEditSuccessMessage] = useState("");
   const [editErrorMessage, setEditErrorMessage] = useState("");
   const [resettingAllSales, setResettingAllSales] = useState(false);
+
+  // Quick inline price editing state for products table
+  const [inlineEditingId, setInlineEditingId] = useState<string | null>(null);
+  const [inlinePrice, setInlinePrice] = useState<string>("");
+  const [savingInlineId, setSavingInlineId] = useState<string | null>(null);
 
   // New Coupon Form State
   const [couponForm, setCouponForm] = useState({
@@ -180,7 +185,7 @@ export default function AdminDashboard() {
       setPinError("");
       loadAllData();
     } else {
-      setPinError("Invalid Admin PIN. (Default PIN: 1234)");
+      setPinError("Invalid Admin PIN.");
     }
   };
 
@@ -379,6 +384,38 @@ export default function AdminDashboard() {
     }
   };
 
+  // Quick inline price save from table
+  const handleQuickSavePrice = async (productId: string) => {
+    const numPrice = Number(inlinePrice);
+    if (isNaN(numPrice) || numPrice < 0) {
+      alert("Please enter a valid price (>= 0)");
+      return;
+    }
+    setSavingInlineId(productId);
+    try {
+      const res = await fetch(`/api/products/${productId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ price: numPrice }),
+      });
+      const data = await res.json();
+      if (data.success && data.product) {
+        setProducts((prev) =>
+          prev.map((item) =>
+            item.id === productId ? { ...item, price: data.product.price } : item
+          )
+        );
+        setInlineEditingId(null);
+      } else {
+        alert(data.error || "Failed to update price");
+      }
+    } catch (err: any) {
+      alert(err.message || "Failed to update price");
+    } finally {
+      setSavingInlineId(null);
+    }
+  };
+
   // Start editing product
   const handleStartEdit = (product: DigitalProduct) => {
     setEditingProduct(product);
@@ -387,8 +424,8 @@ export default function AdminDashboard() {
       slug: product.slug || "",
       subtitle: product.subtitle || "",
       description: product.description || "",
-      price: product.price ?? 0,
-      compareAtPrice: product.compareAtPrice ?? null,
+      price: product.price !== undefined && product.price !== null ? String(product.price) : "",
+      compareAtPrice: product.compareAtPrice !== undefined && product.compareAtPrice !== null ? String(product.compareAtPrice) : "",
       category: product.category || "GATE Preparation",
       creatorName: product.creatorName || "Gatewala",
       creatorHandle: product.creatorHandle || "gatewala",
@@ -420,11 +457,23 @@ export default function AdminDashboard() {
     setEditSuccessMessage("");
     setEditErrorMessage("");
 
+    const parsedPrice = editForm.price === "" ? 0 : Math.max(0, Number(editForm.price));
+    const parsedCompare =
+      editForm.compareAtPrice === "" || editForm.compareAtPrice === null
+        ? null
+        : Math.max(0, Number(editForm.compareAtPrice));
+
+    const payload = {
+      ...editForm,
+      price: parsedPrice,
+      compareAtPrice: parsedCompare,
+    };
+
     try {
       const res = await fetch(`/api/products/${editingProduct.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(editForm),
+        body: JSON.stringify(payload),
       });
 
       const data = await res.json();
@@ -600,7 +649,7 @@ export default function AdminDashboard() {
               <input
                 type="password"
                 autoFocus
-                placeholder="Enter PIN (Default: 1234)"
+                placeholder="Enter PIN"
                 value={pinInput}
                 onChange={(e) => setPinInput(e.target.value)}
                 className="w-full text-center tracking-widest text-lg font-mono px-4 py-3 rounded-xl border border-rule bg-paper text-ink focus:outline-accent"
@@ -954,7 +1003,7 @@ export default function AdminDashboard() {
                       required
                       min={0}
                       value={form.price}
-                      onChange={(e) => setForm({ ...form, price: Number(e.target.value) })}
+                      onChange={(e) => setForm({ ...form, price: e.target.value === "" ? ("" as any) : Number(e.target.value) })}
                       className="w-full px-4 py-2.5 text-sm rounded-xl border border-rule bg-paper text-ink font-mono focus:outline-accent"
                     />
                   </div>
@@ -968,7 +1017,7 @@ export default function AdminDashboard() {
                       min={0}
                       value={form.compareAtPrice}
                       onChange={(e) =>
-                        setForm({ ...form, compareAtPrice: Number(e.target.value) })
+                        setForm({ ...form, compareAtPrice: e.target.value === "" ? ("" as any) : Number(e.target.value) })
                       }
                       className="w-full px-4 py-2.5 text-sm rounded-xl border border-rule bg-paper text-ink font-mono focus:outline-accent"
                     />
@@ -1172,9 +1221,61 @@ export default function AdminDashboard() {
                           <p className="text-muted text-[11px]">by {p.creatorName}</p>
                         </td>
                         <td className="p-4">
-                          <span className="font-bold text-ink text-sm">₹{p.price}</span>
-                          {p.compareAtPrice && (
-                            <s className="text-muted ml-1.5">₹{p.compareAtPrice}</s>
+                          {inlineEditingId === p.id ? (
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-xs font-bold text-muted">₹</span>
+                              <input
+                                type="number"
+                                autoFocus
+                                min={0}
+                                value={inlinePrice}
+                                onChange={(e) => setInlinePrice(e.target.value)}
+                                onKeyDown={(e) => {
+                                  if (e.key === "Enter") {
+                                    e.preventDefault();
+                                    handleQuickSavePrice(p.id);
+                                  } else if (e.key === "Escape") {
+                                    setInlineEditingId(null);
+                                  }
+                                }}
+                                className="w-20 p-1 text-xs font-bold rounded border border-accent bg-paper text-ink focus:outline-hidden"
+                              />
+                              <button
+                                type="button"
+                                disabled={savingInlineId === p.id}
+                                onClick={() => handleQuickSavePrice(p.id)}
+                                className="px-2 py-1 text-[11px] font-semibold bg-accent text-white rounded hover:bg-accent/90 disabled:opacity-50 cursor-pointer"
+                              >
+                                {savingInlineId === p.id ? "..." : "Save"}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setInlineEditingId(null)}
+                                className="p-1 text-muted hover:text-ink text-xs cursor-pointer"
+                              >
+                                ✕
+                              </button>
+                            </div>
+                          ) : (
+                            <div className="flex items-center gap-2 group">
+                              <div>
+                                <span className="font-bold text-ink text-sm">₹{p.price}</span>
+                                {p.compareAtPrice && (
+                                  <s className="text-muted ml-1.5 text-xs">₹{p.compareAtPrice}</s>
+                                )}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setInlineEditingId(p.id);
+                                  setInlinePrice(String(p.price));
+                                }}
+                                className="opacity-0 group-hover:opacity-100 p-1 text-muted hover:text-accent hover:bg-paper-2 rounded transition-all cursor-pointer"
+                                title="Quick edit price"
+                              >
+                                <Pencil className="w-3 h-3" />
+                              </button>
+                            </div>
                           )}
                         </td>
                         <td className="p-4 text-ink-2">{p.category}</td>
@@ -1733,11 +1834,11 @@ export default function AdminDashboard() {
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-muted uppercase text-[11px] font-semibold">Selling Price (₹ INR)</label>
+                    <label className="text-muted uppercase text-[11px] font-semibold">Selling Price (₹ INR) *</label>
                     <input
                       type="number"
                       value={editForm.price}
-                      onChange={(e) => setEditForm({ ...editForm, price: Number(e.target.value) })}
+                      onChange={(e) => setEditForm({ ...editForm, price: e.target.value })}
                       className="w-full p-2.5 border border-rule rounded-lg bg-paper text-ink text-sm font-bold focus:outline-accent"
                       required
                       min={0}
@@ -1752,7 +1853,7 @@ export default function AdminDashboard() {
                       onChange={(e) =>
                         setEditForm({
                           ...editForm,
-                          compareAtPrice: e.target.value ? Number(e.target.value) : null,
+                          compareAtPrice: e.target.value,
                         })
                       }
                       className="w-full p-2.5 border border-rule rounded-lg bg-paper text-ink text-sm focus:outline-accent"

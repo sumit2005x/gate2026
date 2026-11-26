@@ -516,9 +516,20 @@ export const db = {
     const index = data.products.findIndex((p) => p.id === id || p.slug === id);
     if (index === -1) return null;
 
+    const sanitizedUpdates = { ...updates };
+    if (sanitizedUpdates.price !== undefined) {
+      sanitizedUpdates.price = Number(sanitizedUpdates.price);
+    }
+    if (sanitizedUpdates.compareAtPrice !== undefined) {
+      sanitizedUpdates.compareAtPrice =
+        sanitizedUpdates.compareAtPrice !== null && sanitizedUpdates.compareAtPrice !== ("" as any)
+          ? Number(sanitizedUpdates.compareAtPrice)
+          : null;
+    }
+
     data.products[index] = {
       ...data.products[index],
-      ...updates,
+      ...sanitizedUpdates,
       updatedAt: new Date().toISOString(),
     };
     saveDb(data);
