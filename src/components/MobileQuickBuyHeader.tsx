@@ -4,8 +4,10 @@ import { DigitalProduct } from "@/lib/types";
 import { ArrowRight, Zap, ShieldCheck } from "lucide-react";
 
 export default function MobileQuickBuyHeader({ product }: { product: DigitalProduct }) {
-  const isEce = product.title.toUpperCase().includes("ECE") || product.category.toLowerCase().includes("electronics");
-  const targetExamLabel = isEce ? "GATE ECE 2027" : "GATE CSE 2026 / 2027";
+  const titleUpper = product.title.toUpperCase();
+  const isCivil = titleUpper.includes("CIVIL") || product.category.toLowerCase().includes("civil");
+  const isEce = titleUpper.includes("ECE") || product.category.toLowerCase().includes("electronics");
+  const targetExamLabel = isCivil ? "GATE Civil 2027" : isEce ? "GATE ECE 2027" : "GATE CSE 2026 / 2027";
 
   const scrollToCheckout = () => {
     const target =

@@ -39,8 +39,9 @@ export default async function ProductPage({
   }
 
   const titleUpper = product.title.toUpperCase();
+  const isCivil = titleUpper.includes("CIVIL") || product.category.toLowerCase().includes("civil");
   const isEce = titleUpper.includes("ECE") || product.category.toLowerCase().includes("electronics");
-  const targetExamLabel = isEce ? "GATE ECE 2027" : "GATE CSE 2026 / 2027";
+  const targetExamLabel = isCivil ? "GATE Civil 2027" : isEce ? "GATE ECE 2027" : "GATE CSE 2026 / 2027";
 
   let moreFromCreator = [];
   if (isSupabaseConfigured()) {
