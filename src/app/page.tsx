@@ -1,11 +1,10 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ProductCard from "@/components/ProductCard";
 import { db } from "@/lib/db";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { supabaseDb } from "@/lib/supabase-db";
-import { ArrowRight, BookOpen, ShieldCheck, Sparkles, Check, ChevronDown } from "lucide-react";
+import { ArrowRight, Check, Laptop, ShieldCheck, Zap } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -14,210 +13,214 @@ export default async function HomePage() {
   const allProducts = isSupabaseConfigured()
     ? await supabaseDb.getProducts({ includeUnpublished: false })
     : db.getProducts({ includeUnpublished: false });
-  const featured = allProducts.slice(0, 5);
-  const bundles = allProducts.filter((p) => p.format.toLowerCase().includes("bundle"));
 
-  const faqs = [
-    {
-      q: "Can I use the CBT Simulator on my laptop/Mac/Linux?",
-      a: "Yes. The CBT Simulator is an offline, standalone web application. Just open the .html file inside Google Chrome, Edge, Safari, or Firefox on any PC, laptop, or tablet. No installation, login, or internet required.",
-    },
-    {
-      q: "Are the solutions step-by-step or just answer keys?",
-      a: "Every single question in both the 90-Day Patterns Book and the 10 Mocks includes detailed, mathematical, step-by-step derivations, diagrammatic proofs, and C-code walkthroughs—not just single-letter answer keys.",
-    },
-    {
-      q: "How do I receive the files after payment?",
-      a: "Immediately after UPI/card payment via Razorpay, you will get an instant download link on your screen, plus a permanent backup link delivered directly to your entered email address.",
-    },
-    {
-      q: "How do I pay?",
-      a: "Through Razorpay: UPI (GPay, PhonePe, Paytm), debit and credit cards, netbanking and wallets. The download unlocks the moment payment goes through. No account needed.",
-    },
-    {
-      q: "Where do I find my purchases later?",
-      a: "Signed in: in your Library. Bought without an account: open My purchases and enter your email with your order number (BD…) or the Razorpay payment ID (pay_…) from Razorpay's receipt.",
-    },
-    {
-      q: "What if the file doesn't open?",
-      a: "Write to us within 7 days of buying. If the file is broken or not as described, we fix it or refund you in full. See the Refund Policy.",
-    },
-  ];
+  // Only display actively published products
+  const products = allProducts.filter((p) => p.published !== false);
 
   return (
     <div className="min-h-screen flex flex-col bg-paper">
       <Navbar />
 
       <main className="flex-1">
-        {/* HERO SECTION */}
-        <section className="border-b border-rule pt-12 pb-16 sm:pt-20 sm:pb-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl space-y-8">
-              {/* Top provenance badge */}
-              <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
-                <span className="bg-accent/10 text-accent font-semibold px-3 py-1 rounded-full border border-accent/25 tracking-wide">
-                  90-DAY HIGH-YIELD GATE CSE PREPARATION · INDIA
-                </span>
-                <span className="text-muted hidden sm:inline">·</span>
-                <span className="text-muted hidden sm:inline">GATE CSE 2026 / 2027 Sprint Edition</span>
-              </div>
-
-              {/* Headline */}
-              <div className="space-y-4">
-                <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-ink leading-[1.08]">
-                  Don't study all 178 chapters equally. <br className="hidden sm:inline" />
-                  <span className="text-accent font-normal italic">Master what GATE actually repeats.</span>
-                </h1>
-                <p className="text-base sm:text-xl text-ink-2 max-w-2xl leading-relaxed">
-                  122 high-frequency question patterns from 2008–2026, paired with 10 full-length predicted TCS iON mocks. Instant download, lifetime offline access.
-                </p>
-              </div>
-
-              {/* Hero Action Buttons */}
-              <div className="pt-2 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/p/gate-cse-2027-ultimate-mock-series-repeated-patterns-bundle"
-                  className="btn-ink text-base px-7 py-3.5 rounded-full shadow-sm hover:scale-[1.02] transition-transform inline-flex items-center gap-2"
-                >
-                  <span>Browse High-Yield Bundle</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
+        {/* COMPACT HEADER */}
+        <section className="pt-10 pb-8 sm:pt-16 sm:pb-12 border-b border-rule/70">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-rule bg-paper-2 text-xs font-mono text-muted">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>GATE 2026 / 2027 · EXAM PREPARATION KITS</span>
             </div>
+
+            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-ink leading-[1.12]">
+              Digital Question Banks &amp; Mock Series
+            </h1>
+
+            <p className="text-sm sm:text-base md:text-lg text-ink-2 max-w-2xl mx-auto leading-relaxed">
+              Authentic high-yield pattern compendiums, 10 predicted full mocks, and offline TCS iON CBT exam simulators. Instant download &amp; lifetime offline access.
+            </p>
           </div>
         </section>
 
-        {/* SECTION: NEW THIS WEEK / FEATURED TITLES */}
-        <section id="new-this-week" className="py-16 sm:py-20 border-b border-rule">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-baseline justify-between mb-8 pb-4 border-b border-rule">
+        {/* PRODUCTS SHOWCASE */}
+        <section className="py-12 sm:py-16">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between mb-8 pb-3 border-b border-rule">
               <div>
-                <span className="num-pill block mb-1">01 · RECENT RELEASES</span>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink tracking-tight">
-                  New this week
+                <span className="text-[11px] font-mono uppercase tracking-widest text-muted block">
+                  AVAILABLE NOW
+                </span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-ink tracking-tight mt-0.5">
+                  Choose Your Exam Kit
                 </h2>
               </div>
-              <Link
-                href="/browse?sort=new"
-                className="text-sm font-medium text-ink hover:underline underline-offset-4 flex items-center gap-1"
-              >
-                <span>All titles</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              <span className="text-xs font-mono text-muted">
+                {products.length} {products.length === 1 ? "Product" : "Products"}
+              </span>
             </div>
 
-            {/* Product Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8">
-              {featured.map((product, idx) => (
-                <ProductCard key={product.id} product={product} index={idx} />
-              ))}
-            </div>
-          </div>
-        </section>
+            {/* Product Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+              {products.map((product) => {
+                const titleUpper = product.title.toUpperCase();
+                const isEce = titleUpper.includes("ECE") || product.category.toLowerCase().includes("electronics");
+                const isCse = titleUpper.includes("CSE") || product.category.toLowerCase().includes("computer");
+                const branchLabel = isEce ? "GATE ECE" : isCse ? "GATE CSE" : product.category;
 
-        {/* SECTION: COMPLETE PACKS & BUNDLES */}
-        {bundles.length > 0 && (
-          <section className="py-16 bg-paper-2/60 border-b border-rule">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex items-baseline justify-between mb-8 pb-4 border-b border-rule">
-                <div>
-                  <span className="num-pill block mb-1">02 · VALUE PACKS</span>
-                  <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink tracking-tight">
-                    Complete Bundles
-                  </h2>
-                </div>
-              </div>
+                const discountPercent =
+                  product.compareAtPrice && product.compareAtPrice > product.price
+                    ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
+                    : null;
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {bundles.map((bundle) => {
-                  const discountPercent =
-                    bundle.compareAtPrice && bundle.compareAtPrice > bundle.price
-                      ? Math.round(((bundle.compareAtPrice - bundle.price) / bundle.compareAtPrice) * 100)
-                      : null;
+                const features = isEce
+                  ? [
+                      "800-Page Pattern Book: 18 Years PYQs (2008–2026) grouped by repeating pattern",
+                      "10 Full-Length Predicted Mock Tests: Strict IISc/IIT question ratio (MSQ + MCQ + NAT)",
+                      "10 Detailed Solution Manuals: Step-by-step mathematical proofs & shortcuts",
+                      "Offline TCS iON CBT Simulator: Exact exam interface with virtual scientific calculator",
+                    ]
+                  : [
+                      "711-Page Pattern Blueprint: 122 Core Question Patterns with 1,112 solved PYQs",
+                      "10 Full-Length Predicted Mock Tests: Strictly on official GATE CSE weightage",
+                      "Separate Step-by-Step Solutions: Full derivations & C-code walkthroughs",
+                      "Offline TCS iON CBT Simulator: Standalone app with timer & instant analytics",
+                    ];
 
-                  return (
-                    <div
-                      key={bundle.id}
-                      className="p-6 rounded-2xl border border-rule bg-paper shadow-xs flex flex-col justify-between"
-                    >
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between text-xs font-mono text-muted">
-                          <span>BUNDLE · {bundle.creatorName}</span>
-                          {discountPercent ? (
-                            <span className="bg-accent/10 text-accent font-semibold px-2 py-0.5 rounded">
-                              Save {discountPercent}%
-                            </span>
-                          ) : (
-                            <span className="bg-accent/10 text-accent font-semibold px-2 py-0.5 rounded">
-                              Instant Access
+                return (
+                  <div
+                    key={product.id}
+                    className="group flex flex-col justify-between rounded-2xl border border-rule bg-paper p-6 sm:p-7 shadow-xs hover:border-accent/40 hover:shadow-lg transition-all duration-300"
+                  >
+                    <div>
+                      {/* Product Cover Preview */}
+                      <Link
+                        href={`/p/${product.slug}`}
+                        className="relative block aspect-[4/5] sm:aspect-[4/4.6] overflow-hidden rounded-xl border border-rule bg-paper-2 mb-6"
+                      >
+                        <img
+                          src={product.coverUrl || "/covers/nat-master.svg"}
+                          alt={product.title}
+                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                          loading="lazy"
+                        />
+
+                        {/* Top Badges */}
+                        <div className="absolute top-3 left-3 flex flex-wrap gap-2">
+                          <span className="bg-ink/90 backdrop-blur-md text-paper font-mono text-xs font-semibold px-2.5 py-1 rounded shadow-sm">
+                            {branchLabel}
+                          </span>
+                          {discountPercent && (
+                            <span className="bg-emerald-600 text-white font-mono text-xs font-semibold px-2.5 py-1 rounded shadow-sm">
+                              SAVE {discountPercent}%
                             </span>
                           )}
                         </div>
-                        <h3 className="font-serif text-2xl font-bold text-ink">
-                          {bundle.title}
-                        </h3>
-                        <p className="text-sm text-ink-2 line-clamp-2">
-                          {bundle.subtitle}
-                        </p>
+
+                        {/* Bottom Format Badge */}
+                        <div className="absolute bottom-3 right-3 bg-paper/95 backdrop-blur-md border border-rule text-ink font-mono text-[11px] font-semibold px-2.5 py-1 rounded shadow-xs">
+                          {product.fileSize || "COMPLETE BUNDLE"}
+                        </div>
+                      </Link>
+
+                      {/* Stream / Metadata */}
+                      <div className="flex items-center gap-2 text-xs font-mono text-muted mb-2">
+                        <span className="uppercase tracking-wider font-semibold text-accent">
+                          {branchLabel} MASTER PACK
+                        </span>
+                        <span>·</span>
+                        <span>Instant Access</span>
                       </div>
 
-                      <div className="pt-6 mt-6 border-t border-rule flex items-center justify-between">
-                        <div>
+                      {/* Title */}
+                      <Link href={`/p/${product.slug}`}>
+                        <h3 className="font-serif text-xl sm:text-2xl font-bold text-ink leading-snug group-hover:text-accent transition-colors">
+                          {product.title}
+                        </h3>
+                      </Link>
+
+                      {/* Subtitle */}
+                      {product.subtitle && (
+                        <p className="mt-2 text-xs sm:text-sm text-ink-2 line-clamp-2 leading-relaxed">
+                          {product.subtitle}
+                        </p>
+                      )}
+
+                      {/* Key Features Breakdown */}
+                      <div className="mt-5 pt-4 border-t border-rule space-y-2.5">
+                        <p className="text-[11px] font-mono uppercase tracking-wider text-muted font-semibold">
+                          What&apos;s Included:
+                        </p>
+                        <ul className="space-y-2 text-xs sm:text-[13px] text-ink-2">
+                          {features.map((feat, i) => (
+                            <li key={i} className="flex items-start gap-2">
+                              <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                              <span className="leading-snug">{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Pricing & CTA */}
+                    <div className="mt-6 pt-5 border-t border-rule flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                      <div>
+                        <div className="flex items-baseline gap-2">
                           <span className="font-serif text-3xl font-bold text-ink">
-                            ₹{bundle.price}
+                            ₹{product.price}
                           </span>
-                          {bundle.compareAtPrice && (
-                            <s className="ml-2 font-sans text-sm text-muted line-through">
-                              ₹{bundle.compareAtPrice}
+                          {product.compareAtPrice && product.compareAtPrice > product.price && (
+                            <s className="font-sans text-sm text-muted line-through">
+                              ₹{product.compareAtPrice}
                             </s>
                           )}
                         </div>
-
-                        <Link
-                          href={`/p/${bundle.slug}`}
-                          className="btn-cobalt text-xs py-2 px-4 rounded-full"
-                        >
-                          <span>View Bundle</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
+                        <p className="text-[11px] font-mono text-muted mt-0.5">
+                          One-time fee · Lifetime offline access
+                        </p>
                       </div>
+
+                      <Link
+                        href={`/p/${product.slug}`}
+                        className="btn-ink text-sm py-3 px-6 rounded-full inline-flex items-center justify-center gap-2 shadow-xs hover:scale-[1.02] active:scale-[0.98] transition-all font-medium"
+                      >
+                        <span>Get Instant Access</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* SECTION: FAQ ACCORDION */}
-        <section id="faq" className="py-16 sm:py-24">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-12 text-center space-y-2">
-              <span className="num-pill">03 · ANSWERS</span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink">
-                Questions
-              </h2>
+                  </div>
+                );
+              })}
             </div>
 
-            <div className="divide-y divide-rule border-y border-rule">
-              {faqs.map((faq, idx) => (
-                <details key={idx} className="group py-5 text-left cursor-pointer">
-                  <summary className="flex items-center justify-between text-base sm:text-lg font-medium text-ink list-none">
-                    <span className="flex items-center gap-3">
-                      <span className="font-mono text-xs text-muted">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <span>{faq.q}</span>
-                    </span>
-                    <span className="text-muted group-open:rotate-180 transition-transform">
-                      <ChevronDown className="w-5 h-5" />
-                    </span>
-                  </summary>
-                  <p className="mt-4 text-sm sm:text-base text-ink-2 pl-8 leading-relaxed">
-                    {faq.a}
+            {/* TRUST SIGNALS */}
+            <div className="mt-14 pt-10 border-t border-rule grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <div className="flex items-start gap-3.5 p-4 rounded-xl bg-paper-2/60 border border-rule/80">
+                <Zap className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                <div>
+                  <h4 className="text-sm font-semibold text-ink">Instant Delivery</h4>
+                  <p className="text-xs text-ink-2 mt-0.5 leading-relaxed">
+                    Immediate on-screen download + permanent backup link delivered directly to your entered email.
                   </p>
-                </details>
-              ))}
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5 p-4 rounded-xl bg-paper-2/60 border border-rule/80">
+                <Laptop className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                <div>
+                  <h4 className="text-sm font-semibold text-ink">100% Offline Forever</h4>
+                  <p className="text-xs text-ink-2 mt-0.5 leading-relaxed">
+                    Standalone PDFs and CBT Simulator run offline in Chrome/Edge on Laptop, Mac &amp; PC without internet.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5 p-4 rounded-xl bg-paper-2/60 border border-rule/80">
+                <ShieldCheck className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                <div>
+                  <h4 className="text-sm font-semibold text-ink">Verified &amp; Secure Payment</h4>
+                  <p className="text-xs text-ink-2 mt-0.5 leading-relaxed">
+                    Pay securely via UPI (GPay, PhonePe, Paytm), Debit/Credit Cards, or Netbanking powered by Razorpay.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
