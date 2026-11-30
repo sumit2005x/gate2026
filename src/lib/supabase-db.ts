@@ -92,7 +92,14 @@ export const supabaseDb = {
     }
 
     if (options?.category) {
-      query = query.eq("category", options.category);
+      const CATEGORY_SLUG_MAP: Record<string, string> = {
+        "electronics": "Electronics & Comm.",
+        "gate-preparation": "GATE Preparation",
+        "computer-science": "Computer Science",
+        "data-analytics": "Data Analytics & AI",
+      };
+      const resolvedCategory = CATEGORY_SLUG_MAP[options.category.toLowerCase()] || options.category;
+      query = query.or(`category.eq."${resolvedCategory}",category.ilike.%${options.category}%`);
     }
 
     if (options?.creator) {

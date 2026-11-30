@@ -129,48 +129,61 @@ export default async function HomePage() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {bundles.map((bundle) => (
-                  <div
-                    key={bundle.id}
-                    className="p-6 rounded-2xl border border-rule bg-paper shadow-xs flex flex-col justify-between"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between text-xs font-mono text-muted">
-                        <span>BUNDLE · {bundle.creatorName}</span>
-                        <span className="bg-accent/10 text-accent font-semibold px-2 py-0.5 rounded">
-                          Save 26%
-                        </span>
-                      </div>
-                      <h3 className="font-serif text-2xl font-bold text-ink">
-                        {bundle.title}
-                      </h3>
-                      <p className="text-sm text-ink-2 line-clamp-2">
-                        {bundle.subtitle}
-                      </p>
-                    </div>
+                {bundles.map((bundle) => {
+                  const discountPercent =
+                    bundle.compareAtPrice && bundle.compareAtPrice > bundle.price
+                      ? Math.round(((bundle.compareAtPrice - bundle.price) / bundle.compareAtPrice) * 100)
+                      : null;
 
-                    <div className="pt-6 mt-6 border-t border-rule flex items-center justify-between">
-                      <div>
-                        <span className="font-serif text-3xl font-bold text-ink">
-                          ₹{bundle.price}
-                        </span>
-                        {bundle.compareAtPrice && (
-                          <s className="ml-2 font-sans text-sm text-muted line-through">
-                            ₹{bundle.compareAtPrice}
-                          </s>
-                        )}
+                  return (
+                    <div
+                      key={bundle.id}
+                      className="p-6 rounded-2xl border border-rule bg-paper shadow-xs flex flex-col justify-between"
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between text-xs font-mono text-muted">
+                          <span>BUNDLE · {bundle.creatorName}</span>
+                          {discountPercent ? (
+                            <span className="bg-accent/10 text-accent font-semibold px-2 py-0.5 rounded">
+                              Save {discountPercent}%
+                            </span>
+                          ) : (
+                            <span className="bg-accent/10 text-accent font-semibold px-2 py-0.5 rounded">
+                              Instant Access
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="font-serif text-2xl font-bold text-ink">
+                          {bundle.title}
+                        </h3>
+                        <p className="text-sm text-ink-2 line-clamp-2">
+                          {bundle.subtitle}
+                        </p>
                       </div>
 
-                      <Link
-                        href={`/p/${bundle.slug}`}
-                        className="btn-cobalt text-xs py-2 px-4 rounded-full"
-                      >
-                        <span>View Bundle</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
+                      <div className="pt-6 mt-6 border-t border-rule flex items-center justify-between">
+                        <div>
+                          <span className="font-serif text-3xl font-bold text-ink">
+                            ₹{bundle.price}
+                          </span>
+                          {bundle.compareAtPrice && (
+                            <s className="ml-2 font-sans text-sm text-muted line-through">
+                              ₹{bundle.compareAtPrice}
+                            </s>
+                          )}
+                        </div>
+
+                        <Link
+                          href={`/p/${bundle.slug}`}
+                          className="btn-cobalt text-xs py-2 px-4 rounded-full"
+                        >
+                          <span>View Bundle</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </section>
