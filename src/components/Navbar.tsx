@@ -10,19 +10,19 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-rule">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Brand & Left Navigation */}
-        <div className="flex items-center gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+        {/* Brand */}
+        <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2 group">
-            <span className="font-serif text-2xl font-bold tracking-tight text-ink group-hover:opacity-90">
+            <span className="font-serif text-xl font-bold tracking-tight text-ink">
               gate2026
             </span>
-            <span className="text-[11px] font-mono tracking-widest text-muted border border-rule px-1.5 py-0.5 rounded">
+            <span className="text-[10px] font-mono text-muted border border-rule px-1.5 py-0.5 rounded">
               STORE
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6 text-[15px] text-ink-2 font-medium">
+          <nav className="hidden md:flex items-center gap-5 text-sm text-ink-2">
             <Link
               href="/browse"
               className="hover:text-ink transition-colors"
@@ -32,20 +32,20 @@ export default function Navbar() {
           </nav>
         </div>
 
-        {/* Right Navigation & CTAs */}
+        {/* Right Navigation */}
         <div className="hidden sm:flex items-center gap-3">
           <ThemeToggle />
 
           <Link
             href="/purchases"
-            className="text-[14px] text-ink-2 hover:text-ink font-medium px-3 py-1.5 transition-colors"
+            className="text-xs text-ink-2 hover:text-ink px-2.5 py-1.5 transition-colors font-medium"
           >
             My purchases
           </Link>
 
           <Link
             href="/browse"
-            className="btn-ink text-[13px] py-1.5 px-4 rounded-full"
+            className="btn-ink text-xs py-1.5 px-3.5 rounded-lg"
           >
             <span>Browse PDFs</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -53,32 +53,32 @@ export default function Navbar() {
         </div>
 
         {/* Mobile menu button & toggle */}
-        <div className="flex sm:hidden items-center gap-2">
+        <div className="flex sm:hidden items-center gap-1.5">
           <ThemeToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-ink hover:bg-paper-2 rounded-lg"
+            className="p-1.5 text-ink hover:bg-paper-2 rounded-md"
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
       {/* Mobile dropdown */}
       {mobileMenuOpen && (
-        <div className="sm:hidden border-b border-rule bg-paper px-4 py-4 space-y-3">
+        <div className="sm:hidden border-b border-rule bg-paper px-4 py-3 space-y-2">
           <Link
             href="/browse"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-ink font-medium text-base py-1"
+            className="block text-ink font-medium text-sm py-1"
           >
             Browse all PDFs
           </Link>
           <Link
             href="/purchases"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-ink font-medium text-base py-1"
+            className="block text-ink font-medium text-sm py-1"
           >
             My purchases
           </Link>

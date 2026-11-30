@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Search, Download, CheckCircle2, ShieldCheck, ArrowRight, FileText, AlertCircle } from "lucide-react";
+import { Download, CheckCircle2, ArrowRight, AlertCircle } from "lucide-react";
 import { Order, DigitalProduct } from "@/lib/types";
 
 interface EnrichedOrder extends Order {
@@ -80,39 +80,39 @@ export default function PurchasesPage() {
     <div className="min-h-screen flex flex-col bg-paper">
       <Navbar />
 
-      <main className="flex-1 py-12 sm:py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <main className="flex-1 py-8 sm:py-12">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           {/* Header */}
-          <div className="max-w-2xl space-y-3">
-            <span className="num-pill block">YOUR LIBRARY</span>
-            <h1 className="font-serif text-4xl sm:text-5xl font-bold text-ink tracking-tight">
-              My purchases
+          <div className="max-w-2xl space-y-2">
+            <span className="meta-tag block">LIBRARY</span>
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-ink tracking-tight">
+              My Purchases
             </h1>
-            <p className="text-sm sm:text-base text-ink-2 leading-relaxed">
-              Retrieve and re-download your digital PDFs at any time.
-              Enter the email you used at checkout, with your optional Order Number or Razorpay Payment ID.
+            <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
+              Retrieve and download your digital study materials at any time.
+              Enter the email address used during payment.
             </p>
           </div>
 
           {/* Success Banner from Razorpay Payment Link redirect */}
           {successToken && (
-            <div className="p-6 rounded-2xl border-2 border-emerald-500/40 bg-emerald-500/10 space-y-3 animate-in fade-in">
-              <div className="flex items-center gap-2 text-emerald-900 font-semibold text-base">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-                <span>Payment Received! Your PDF is ready to download.</span>
+            <div className="p-4 sm:p-5 rounded-xl border border-emerald-500/30 bg-emerald-500/5 space-y-2.5">
+              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold text-sm">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>Payment verified. Your download is ready.</span>
               </div>
-              <p className="text-xs text-emerald-800 leading-relaxed">
+              <p className="text-xs text-ink-2 leading-relaxed">
                 Your purchase has been verified and registered to your email. Click below to begin your download.
               </p>
               <div className="pt-1">
                 <a
                   href={`/api/download/${successToken}`}
                   download
-                  className="btn-cobalt inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-medium shadow-sm"
+                  className="btn-cobalt inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium"
                 >
-                  <Download className="w-4 h-4" />
-                  <span>Download Purchased PDF</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download Package</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>
@@ -121,55 +121,55 @@ export default function PurchasesPage() {
           {/* Lookup Form */}
           <form
             onSubmit={handleLookup}
-            className="p-6 sm:p-8 rounded-2xl border border-rule bg-paper-2 shadow-xs space-y-5"
+            className="p-5 sm:p-6 rounded-xl border border-rule bg-paper-2 space-y-4"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-mono uppercase text-muted mb-1.5 font-semibold">
-                  Email Address *
+                <label className="block text-xs font-medium text-ink-2 mb-1">
+                  Email address
                 </label>
                 <input
                   type="email"
                   required
-                  placeholder="e.g. student.gate@gmail.com"
+                  placeholder="student@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-2.5 text-sm rounded-xl border border-rule bg-paper text-ink focus:outline-accent"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-rule bg-paper text-ink focus:outline-none focus:border-ink transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase text-muted mb-1.5 font-semibold">
-                  Order / Payment ID <span className="font-normal">(optional)</span>
+                <label className="block text-xs font-medium text-ink-2 mb-1">
+                  Order / Payment ID <span className="text-muted font-normal">(optional)</span>
                 </label>
                 <input
                   type="text"
                   placeholder="e.g. BD-904128 or pay_..."
                   value={orderId}
                   onChange={(e) => setOrderId(e.target.value)}
-                  className="w-full px-4 py-2.5 text-sm rounded-xl border border-rule bg-paper text-ink font-mono focus:outline-accent"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-rule bg-paper text-ink font-mono focus:outline-none focus:border-ink transition-colors"
                 />
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-              <span className="text-xs text-muted font-mono">
-                💡 Tip: Try with <code>student.gate@gmail.com</code> to see pre-seeded demo order.
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+              <span className="text-[11px] text-muted font-mono">
+                Downloads unlock instantly and remain available offline forever.
               </span>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="btn-ink text-sm py-2.5 px-6 rounded-full w-full sm:w-auto"
+                className="btn-ink text-xs py-2 px-4 rounded-lg w-full sm:w-auto font-medium"
               >
-                {loading ? "Searching archive..." : "Find Purchases"}
-                <ArrowRight className="w-4 h-4" />
+                {loading ? "Searching..." : "Find Purchases"}
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {error && (
-              <p className="text-xs text-red-600 font-mono flex items-center gap-1.5">
-                <AlertCircle className="w-4 h-4" />
+              <p className="text-xs text-red-500 font-mono flex items-center gap-1.5">
+                <AlertCircle className="w-3.5 h-3.5" />
                 <span>{error}</span>
               </p>
             )}
@@ -177,30 +177,30 @@ export default function PurchasesPage() {
 
           {/* Results List */}
           {searched && (
-            <div className="space-y-6">
-              <div className="flex items-baseline justify-between border-b border-rule pb-3">
-                <h2 className="font-serif text-2xl font-bold text-ink">
+            <div className="space-y-4">
+              <div className="flex items-baseline justify-between border-b border-rule pb-2.5">
+                <h2 className="font-serif text-xl font-bold text-ink">
                   Found {orders.length} {orders.length === 1 ? "purchase" : "purchases"}
                 </h2>
                 <span className="text-xs font-mono text-muted">{email}</span>
               </div>
 
               {orders.length === 0 ? (
-                <div className="py-12 text-center rounded-2xl border border-rule bg-paper-2 space-y-2">
-                  <p className="font-serif text-xl text-ink">No purchases found</p>
+                <div className="py-10 text-center rounded-xl border border-rule bg-paper-2 space-y-1.5">
+                  <p className="font-serif text-lg text-ink">No purchases found</p>
                   <p className="text-xs text-muted max-w-md mx-auto">
-                    We could not locate an order under this email address. Please double-check the email on your Razorpay payment confirmation.
+                    We could not locate an order under this email address. Please verify the email on your Razorpay receipt.
                   </p>
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div className="space-y-3">
                   {orders.map((order) => (
                     <div
                       key={order.id}
-                      className="p-6 rounded-2xl border border-rule bg-paper flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xs"
+                      className="p-4 sm:p-5 rounded-xl border border-rule bg-paper flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
                     >
-                      <div className="flex items-start gap-4">
-                        <div className="w-16 h-20 rounded-lg overflow-hidden border border-rule bg-paper-2 shrink-0">
+                      <div className="flex items-start gap-3.5">
+                        <div className="w-14 h-18 rounded-lg overflow-hidden border border-rule bg-paper-2 shrink-0">
                           <img
                             src={order.product?.coverUrl || "/covers/nat-master.svg"}
                             alt={order.productTitle}
@@ -209,17 +209,17 @@ export default function PurchasesPage() {
                         </div>
 
                         <div className="space-y-1">
-                          <span className="text-[11px] font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
-                            Verified Purchase
+                          <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 bg-paper border border-rule px-1.5 py-0.5 rounded">
+                            Verified purchase
                           </span>
-                          <h3 className="font-serif text-lg font-bold text-ink">
+                          <h3 className="font-serif text-base font-bold text-ink">
                             {order.productTitle}
                           </h3>
-                          <p className="text-xs font-mono text-muted">
+                          <p className="text-xs font-mono text-muted tabular-nums">
                             Order {order.id} · Ref: {order.paymentId} · Downloaded {order.downloadCount} times
                           </p>
-                          <p className="text-xs text-ink-2">
-                            Bought on {new Date(order.createdAt).toLocaleDateString("en-IN", {
+                          <p className="text-xs text-ink-2 tabular-nums">
+                            {new Date(order.createdAt).toLocaleDateString("en-IN", {
                               day: "numeric",
                               month: "long",
                               year: "numeric",
@@ -229,17 +229,17 @@ export default function PurchasesPage() {
                       </div>
 
                       {/* Download CTA */}
-                      <div className="w-full sm:w-auto flex sm:flex-col gap-2">
+                      <div className="w-full sm:w-auto flex sm:flex-col gap-1.5">
                         <a
                           href={order.downloadUrl}
                           download
-                          className="btn-cobalt text-xs py-2.5 px-5 rounded-full flex items-center justify-center gap-2 flex-1 sm:flex-initial"
+                          className="btn-cobalt text-xs py-2 px-3.5 rounded-lg flex items-center justify-center gap-1.5 flex-1 sm:flex-initial"
                         >
-                          <Download className="w-4 h-4" />
-                          <span>Download PDF</span>
+                          <Download className="w-3.5 h-3.5" />
+                          <span>Download</span>
                         </a>
 
-                        <span className="text-[11px] font-mono text-muted text-center hidden sm:block">
+                        <span className="text-[10px] font-mono text-muted text-center hidden sm:block">
                           Lifetime access
                         </span>
                       </div>

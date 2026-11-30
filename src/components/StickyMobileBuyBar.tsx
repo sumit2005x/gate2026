@@ -1,11 +1,10 @@
 "use client";
 
 import { DigitalProduct } from "@/lib/types";
-import { ArrowRight, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, Zap } from "lucide-react";
 
 export default function StickyMobileBuyBar({ product }: { product: DigitalProduct }) {
   const scrollToCheckout = () => {
-    // Find either mobile or desktop checkout card
     const target =
       document.getElementById("direct-checkout-mobile") ||
       document.getElementById("direct-checkout-desktop") ||
@@ -26,12 +25,12 @@ export default function StickyMobileBuyBar({ product }: { product: DigitalProduc
       : null;
 
   return (
-    <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-paper/95 backdrop-blur-md border-t border-rule px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] animate-in slide-in-from-bottom duration-300">
+    <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-paper/95 backdrop-blur-md border-t border-rule px-4 py-2.5">
       <div className="max-w-md mx-auto flex items-center justify-between gap-3">
-        {/* Price & Guarantee Column */}
-        <div className="flex flex-col">
+        {/* Price Column */}
+        <div className="flex flex-col tabular-nums">
           <div className="flex items-baseline gap-1.5">
-            <span className="font-serif text-xl sm:text-2xl font-bold text-ink leading-none">
+            <span className="font-serif text-xl font-bold text-ink leading-none">
               ₹{product.price}
             </span>
             {product.compareAtPrice && product.compareAtPrice > product.price && (
@@ -40,24 +39,24 @@ export default function StickyMobileBuyBar({ product }: { product: DigitalProduc
               </s>
             )}
             {discountPercent && (
-              <span className="text-[10px] font-mono font-bold text-accent bg-accent/10 px-1.5 py-0.5 rounded">
-                {discountPercent}% OFF
+              <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 bg-paper px-1 py-0.5 rounded border border-rule">
+                {discountPercent}% off
               </span>
             )}
           </div>
-          <span className="text-[11px] font-mono text-muted flex items-center gap-1 mt-0.5">
-            <Zap className="w-3 h-3 text-accent" />
-            <span>Instant Access</span>
+          <span className="text-[10px] font-mono text-muted flex items-center gap-1 mt-0.5">
+            <Zap className="w-2.5 h-2.5 text-accent" />
+            <span>Instant download</span>
           </span>
         </div>
 
         {/* Action Button */}
         <button
           onClick={scrollToCheckout}
-          className="btn-ink text-sm py-2.5 px-5 rounded-xl font-semibold shadow-md flex items-center gap-1.5 shrink-0 active:scale-95 transition-transform"
+          className="btn-ink text-xs py-2 px-4 rounded-lg font-medium flex items-center gap-1 shrink-0"
         >
-          <span>Buy Now · ₹{product.price}</span>
-          <ArrowRight className="w-4 h-4" />
+          <span>Buy now · ₹{product.price}</span>
+          <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>
     </div>

@@ -74,13 +74,12 @@ export default function DirectCheckoutCard({ product }: DirectCheckoutCardProps)
   const handleStartCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !email.includes("@")) {
-      alert("Please enter a valid email address to receive and access your PDF.");
+      alert("Please enter a valid email address to receive and access your download.");
       return;
     }
 
     setCheckoutLoading(true);
     try {
-      // 1. Check if product has a direct Payment Link or if dynamic Payment Link is available
       const res = await fetch("/api/razorpay/payment-link", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -95,12 +94,10 @@ export default function DirectCheckoutCard({ product }: DirectCheckoutCardProps)
 
       const data = await res.json();
       if (data.success && data.paymentLink) {
-        // Redirect directly to Razorpay Payment Link
         window.location.href = data.paymentLink;
         return;
       }
 
-      // 2. Fallback: open official Razorpay popup modal
       setModalOpen(true);
     } catch {
       setModalOpen(true);
@@ -110,39 +107,37 @@ export default function DirectCheckoutCard({ product }: DirectCheckoutCardProps)
   };
 
   return (
-    <div className="bg-paper-2 rounded-2xl border border-rule p-6 sm:p-7 shadow-xs">
+    <div className="bg-paper-2 rounded-xl border border-rule p-5 sm:p-6 shadow-xs">
       {/* Price Header */}
-      <div className="space-y-2 pb-5 border-b border-rule">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-mono tracking-wider text-muted flex items-center gap-1.5">
-            <span className="text-accent">◆</span> One-time price · Instant access
-          </span>
-          <span className="inline-flex items-center gap-1 text-[11px] font-mono bg-paper text-ink px-2 py-0.5 rounded border border-rule">
+      <div className="space-y-2 pb-4 border-b border-rule">
+        <div className="flex items-center justify-between text-xs font-mono text-muted">
+          <span>One-time payment</span>
+          <span className="inline-flex items-center gap-1 text-[11px] bg-paper text-ink px-2 py-0.5 rounded border border-rule">
             <Download className="w-3 h-3 text-accent" />
-            Downloadable
+            Instant Download
           </span>
         </div>
 
-        <div className="flex items-baseline gap-3 pt-1">
-          <span className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-ink">
+        <div className="flex items-baseline gap-2.5 pt-1 tabular-nums">
+          <span className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-ink">
             ₹{currentPayable}
           </span>
           {product.compareAtPrice && (
-            <s className="font-sans text-lg text-muted line-through">
+            <s className="font-sans text-sm sm:text-base text-muted line-through">
               ₹{product.compareAtPrice}
             </s>
           )}
           {discountPercent && (
-            <span className="text-xs font-mono font-semibold text-accent bg-accent/10 px-2 py-0.5 rounded">
+            <span className="text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400 bg-paper px-1.5 py-0.5 rounded border border-rule">
               {discountPercent}% off
             </span>
           )}
         </div>
 
         {appliedCoupon && (
-          <div className="flex items-center justify-between text-xs font-mono bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-lg mt-2">
+          <div className="flex items-center justify-between text-xs font-mono bg-paper text-ink-2 border border-rule px-2.5 py-1.5 rounded-lg mt-2">
             <span className="flex items-center gap-1.5">
-              <Check className="w-3.5 h-3.5" />
+              <Check className="w-3.5 h-3.5 text-emerald-500" />
               <span>Coupon {appliedCoupon.code} applied (-₹{appliedCoupon.discount})</span>
             </span>
             <button
@@ -151,7 +146,7 @@ export default function DirectCheckoutCard({ product }: DirectCheckoutCardProps)
                 setAppliedCoupon(null);
                 setCouponCode("");
               }}
-              className="text-emerald-700 hover:text-emerald-900 font-bold ml-2"
+              className="text-muted hover:text-ink font-bold ml-2"
             >
               ×
             </button>
@@ -160,10 +155,10 @@ export default function DirectCheckoutCard({ product }: DirectCheckoutCardProps)
       </div>
 
       {/* Checkout Form */}
-      <form onSubmit={handleStartCheckout} className="pt-5 space-y-4">
+      <form onSubmit={handleStartCheckout} className="pt-4 space-y-3.5">
         <div>
-          <label className="block text-xs font-medium text-ink-2 mb-1.5">
-            Email <span className="text-muted font-normal">(to receive & access your PDF)</span>
+          <label className="block text-xs font-medium text-ink-2 mb-1">
+            Email address <span className="text-muted font-normal">(for instant download &amp; receipt)</span>
           </label>
           <input
             type="email"
@@ -171,19 +166,19 @@ export default function DirectCheckoutCard({ product }: DirectCheckoutCardProps)
             placeholder="your.email@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-rule bg-paper text-ink placeholder:text-muted/70 focus:outline-accent transition-all"
+            className="w-full px-3 py-2 text-sm rounded-lg border border-rule bg-paper text-ink placeholder:text-muted/60 focus:outline-none focus:border-ink transition-colors"
           />
         </div>
 
         {/* Coupon Code Section */}
-        <div className="pt-1">
+        <div className="pt-0.5">
           {!showCouponInput && !appliedCoupon ? (
             <button
               type="button"
               onClick={() => setShowCouponInput(true)}
               className="text-xs font-mono text-accent hover:underline flex items-center gap-1"
             >
-              <Tag className="w-3.5 h-3.5" />
+              <Tag className="w-3 h-3" />
               <span>Have a coupon code?</span>
             </button>
           ) : (
@@ -194,7 +189,7 @@ export default function DirectCheckoutCard({ product }: DirectCheckoutCardProps)
                   placeholder="e.g. GATE20"
                   value={couponCode}
                   onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                  className="flex-1 uppercase font-mono px-3 py-1.5 text-xs rounded-lg border border-rule bg-paper text-ink focus:outline-accent"
+                  className="flex-1 uppercase font-mono px-2.5 py-1.5 text-xs rounded-lg border border-rule bg-paper text-ink focus:outline-none focus:border-ink"
                 />
                 <button
                   type="button"
@@ -206,7 +201,7 @@ export default function DirectCheckoutCard({ product }: DirectCheckoutCardProps)
                 </button>
               </div>
               {couponError && (
-                <p className="text-[11px] text-red-600 font-mono flex items-center gap-1">
+                <p className="text-[11px] text-red-500 font-mono flex items-center gap-1">
                   <AlertCircle className="w-3 h-3" />
                   <span>{couponError}</span>
                 </p>
@@ -216,42 +211,42 @@ export default function DirectCheckoutCard({ product }: DirectCheckoutCardProps)
         </div>
 
         {/* Buy Button */}
-        <div className="pt-2 space-y-3">
+        <div className="pt-1.5 space-y-2.5">
           <button
             type="submit"
             disabled={checkoutLoading}
-            className="btn-cobalt w-full py-3.5 rounded-xl font-medium text-base shadow-sm group disabled:opacity-50 cursor-pointer active:scale-98 transition-transform"
+            className="btn-cobalt w-full py-3 rounded-lg font-medium text-sm shadow-xs disabled:opacity-50 cursor-pointer"
           >
             {checkoutLoading ? (
               <span className="flex items-center justify-center gap-2">
                 <Loader2 className="w-4 h-4 animate-spin text-white" />
-                <span>Connecting to Razorpay...</span>
+                <span>Connecting to payment gateway...</span>
               </span>
             ) : (
-              <>
-                <span>Buy now · ₹{currentPayable}</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </>
+              <span className="flex items-center justify-center gap-1.5">
+                <span>Pay ₹{currentPayable} &amp; Download</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
             )}
           </button>
 
-          <div className="flex items-center justify-center gap-1.5 text-[12px] text-muted text-center">
-            <ShieldCheck className="w-4 h-4 text-accent" />
-            <span>Secure UPI / card / netbanking · Instant access</span>
+          <div className="flex items-center justify-center gap-1.5 text-[11px] text-muted text-center font-mono">
+            <ShieldCheck className="w-3.5 h-3.5 text-accent" />
+            <span>Secured by Razorpay · UPI / Cards / Netbanking</span>
           </div>
 
-          <p className="text-[11px] text-muted leading-relaxed text-center">
-            By paying you agree to our Terms and Refund Policy. Delivered instantly as a download.
+          <p className="text-[11px] text-muted text-center">
+            Files unlock immediately upon payment. 100% offline access.
           </p>
         </div>
 
         {/* Already bought link */}
-        <div className="border-t border-rule pt-4 text-center">
+        <div className="border-t border-rule pt-3 text-center">
           <Link
             href="/purchases"
             className="text-xs text-ink-2 hover:text-ink font-medium underline underline-offset-4"
           >
-            Already bought this? Open my purchases
+            Already bought? Access in my purchases
           </Link>
         </div>
       </form>
