@@ -18,6 +18,7 @@ export default function BrowsePage() {
     { slug: "all", name: "All Titles" },
     { slug: "gate-preparation", name: "GATE Preparation" },
     { slug: "civil-engineering", name: "Civil Engineering" },
+    { slug: "mechanical-engineering", name: "Mechanical Engineering" },
     { slug: "computer-science", name: "Computer Science" },
     { slug: "electronics", name: "Electronics & Comm." },
   ];
