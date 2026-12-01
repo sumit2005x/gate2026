@@ -57,10 +57,11 @@ export default async function HomePage() {
               {products.map((product) => {
                 const titleUpper = product.title.toUpperCase();
                 const isCivil = titleUpper.includes("CIVIL") || product.category.toLowerCase().includes("civil");
+                const isEe = titleUpper.includes("ELECTRICAL") || titleUpper.includes("GATE EE") || product.category.toLowerCase().includes("electrical");
                 const isMech = titleUpper.includes("MECH") || product.category.toLowerCase().includes("mechanical");
                 const isEce = titleUpper.includes("ECE") || product.category.toLowerCase().includes("electronics");
                 const isCse = titleUpper.includes("CSE") || product.category.toLowerCase().includes("computer");
-                const branchLabel = isCivil ? "GATE Civil" : isMech ? "GATE ME" : isEce ? "GATE ECE" : isCse ? "GATE CSE" : product.category;
+                const branchLabel = isCivil ? "GATE Civil" : isEe ? "GATE EE" : isMech ? "GATE ME" : isEce ? "GATE ECE" : isCse ? "GATE CSE" : product.category;
 
                 const discountPercent =
                   product.compareAtPrice && product.compareAtPrice > product.price
