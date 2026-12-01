@@ -5,11 +5,12 @@ import { ArrowRight, Zap, ShieldCheck } from "lucide-react";
 
 export default function MobileQuickBuyHeader({ product }: { product: DigitalProduct }) {
   const titleUpper = product.title.toUpperCase();
+  const isCh = titleUpper.includes("CHEMICAL") || product.category.toLowerCase().includes("chemical");
   const isCivil = titleUpper.includes("CIVIL") || product.category.toLowerCase().includes("civil");
   const isEe = titleUpper.includes("ELECTRICAL") || titleUpper.includes("GATE EE") || product.category.toLowerCase().includes("electrical");
   const isMech = titleUpper.includes("MECH") || product.category.toLowerCase().includes("mechanical");
   const isEce = titleUpper.includes("ECE") || product.category.toLowerCase().includes("electronics");
-  const targetExamLabel = isCivil ? "GATE Civil 2027" : isEe ? "GATE EE 2027" : isMech ? "GATE Mechanical 2027" : isEce ? "GATE ECE 2027" : "GATE CSE 2026 / 2027";
+  const targetExamLabel = isCh ? "GATE Chemical 2027" : isCivil ? "GATE Civil 2027" : isEe ? "GATE EE 2027" : isMech ? "GATE Mechanical 2027" : isEce ? "GATE ECE 2027" : "GATE CSE 2026 / 2027";
 
   const scrollToCheckout = () => {
     const target =

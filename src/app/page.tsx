@@ -56,12 +56,13 @@ export default async function HomePage() {
             <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
               {products.map((product) => {
                 const titleUpper = product.title.toUpperCase();
+                const isCh = titleUpper.includes("CHEMICAL") || product.category.toLowerCase().includes("chemical");
                 const isCivil = titleUpper.includes("CIVIL") || product.category.toLowerCase().includes("civil");
                 const isEe = titleUpper.includes("ELECTRICAL") || titleUpper.includes("GATE EE") || product.category.toLowerCase().includes("electrical");
                 const isMech = titleUpper.includes("MECH") || product.category.toLowerCase().includes("mechanical");
                 const isEce = titleUpper.includes("ECE") || product.category.toLowerCase().includes("electronics");
                 const isCse = titleUpper.includes("CSE") || product.category.toLowerCase().includes("computer");
-                const branchLabel = isCivil ? "GATE Civil" : isEe ? "GATE EE" : isMech ? "GATE ME" : isEce ? "GATE ECE" : isCse ? "GATE CSE" : product.category;
+                const branchLabel = isCh ? "GATE CH" : isCivil ? "GATE Civil" : isEe ? "GATE EE" : isMech ? "GATE ME" : isEce ? "GATE ECE" : isCse ? "GATE CSE" : product.category;
 
                 const discountPercent =
                   product.compareAtPrice && product.compareAtPrice > product.price

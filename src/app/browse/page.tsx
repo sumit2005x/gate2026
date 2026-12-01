@@ -17,6 +17,7 @@ export default function BrowsePage() {
   const categories = [
     { slug: "all", name: "All Titles" },
     { slug: "gate-preparation", name: "GATE Preparation" },
+    { slug: "chemical-engineering", name: "Chemical Engineering" },
     { slug: "civil-engineering", name: "Civil Engineering" },
     { slug: "electrical-engineering", name: "Electrical Engineering" },
     { slug: "mechanical-engineering", name: "Mechanical Engineering" },
